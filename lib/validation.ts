@@ -47,3 +47,9 @@ export const observationSchema = z.object({
 // Prisma の ? は DB に null を入れてよいという許可。
 // だから空欄 → null は、Zod の transform で変える。
 // Zod は検証だけでなく変換もできる(string → Date、string → number など)。
+//入力の時に入ってくる文字がinpu lat,lngは文字列で入ってきて数字で出される
+//outputは出されるものになっている
+export type LocationInput = z.input<typeof locationSchema>;
+export type LocationOutput = z.output<typeof locationSchema>;
+export type ObservationInput = z.input<typeof observationSchema>
+export type ObservationOutput = z.output<typeof observationSchema>

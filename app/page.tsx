@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/authcheck";
 import Link from "next/link";
 import { CLOUD_COVER_LABEL } from "@/lib/cloudeCover";
+import LogoutButton from "@/components/loguoutButton";
 export default async function Home(){
   //1,ログイン確認
   const user = await requireUser();
@@ -25,6 +26,7 @@ export default async function Home(){
         </div>
       ))}
      <Link href={"/createLog"}>記録の作成はこちらから</Link>
+      <LogoutButton/>
     </div>
   )
   

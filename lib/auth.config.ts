@@ -1,6 +1,10 @@
 import type { NextAuthConfig } from "next-auth";
 export const authConfig:NextAuthConfig = {
     providers:[],
+    session:{
+        strategy:"jwt",
+        maxAge:60 * 60 * 24 * 3
+    },
     callbacks:{
         async jwt({token,user}){
             if(user){
